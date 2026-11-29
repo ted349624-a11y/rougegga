@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROUGE — Breakout List</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="description" content="Break out. Complete the moves, drop your EVM address, get on the ROUGE list.">
+<meta property="og:title" content="ROUGE — Breakout List">
+<meta property="og:description" content="Break out. Complete the moves, drop your EVM address, get on the ROUGE list.">
+<meta property="og:image" content="android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: streetwise, sly, a little menacing — a jailbreak, not a signup form
+   IDEA: the cell wall. Every task you finish lifts one bar off the cell; the last one sets the frog free
+   PICTURE: the Rouge frog behind real CSS bars, tally marks scratched on the wall as you progress
+   COLOUR and TYPE: chalkboard black, chalk white, rouge red (dominant accent), chalk blue line; Anton + Permanent Marker + Archivo
+   LAYOUT: cell (sticky) beside the escape plan; stacks to cell → plan on phones; chalk "curve" band; footer */
+:root{color-scheme:dark;--bg:#0c0c0d;--wall:#151517;--chalk:#ece8df;--dim:#9a968d;--rouge:#ff3b3f;--blue:#2f8cff;--green:#6bb043;--line:#2a2a2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--chalk);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.chalk{font-family:"Permanent Marker",cursive;filter:url(#rough)}
+button,input{font:inherit}
+:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);border-bottom:1px dashed var(--line);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--rouge)}
+.brand b{font:28px/1 Anton,sans-serif;letter-spacing:.02em}
+.brand b span{color:var(--rouge)}
+.top nav{display:flex;gap:8px;align-items:center}
+.pill{border:1.5px solid var(--line);background:none;color:var(--chalk);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;text-decoration:none;font-weight:600;font-size:14px}
+.pill:hover{border-color:var(--chalk)}
+.pill[aria-pressed=true]{background:var(--chalk);color:var(--bg);border-color:var(--chalk)}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1320px;margin:auto;align-items:start}
+.cellwrap{position:sticky;top:20px}
+.headline{font:clamp(54px,9vw,128px)/.86 Anton,sans-serif;margin:0 0 18px;text-transform:uppercase;letter-spacing:-.01em}
+.headline em{font-style:normal;color:var(--rouge);display:inline-block;transform:rotate(-3deg)}
+.headline small{display:block;font:clamp(20px,2.4vw,30px)/1.1 "Permanent Marker",cursive;color:var(--blue);text-transform:none;margin-top:10px;transform:rotate(-1.5deg)}
+
+.cell{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px #000,0 0 0 1px var(--line);transition:box-shadow .8s}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05);transition:filter 1.2s,transform 1.2s}
+.cell .shade{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,#000c);pointer-events:none}
+.bars{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 5%;pointer-events:none}
+.bar{width:5.2%;height:112%;margin-top:-6%;border-radius:8px;background:linear-gradient(90deg,#1a1a1c 0%,#6d6d72 28%,#cfcfd4 40%,#5a5a5f 60%,#141416 100%);box-shadow:6px 0 14px #000a;transition:transform 1.1s cubic-bezier(.7,-0.3,.3,1.3)}
+.bar.gone{transform:translateY(-120%)}
+.cross{position:absolute;left:0;right:0;height:4.5%;background:linear-gradient(#141416,#8b8b90 40%,#3a3a3e 70%,#0e0e10);box-shadow:0 8px 16px #000b;transition:transform 1s .2s,opacity 1s .2s}
+.cross.a{top:14%}.cross.b{top:78%}
+.cell.free .cross{transform:translateX(110%);opacity:0}
+.cell.free img{filter:none;transform:scale(1.05)}
+.cell.free{box-shadow:0 30px 80px -10px #ff3b3f66,0 0 0 2px var(--rouge)}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;font:clamp(40px,9vw,92px)/1 Anton,sans-serif;color:var(--rouge);border:6px solid var(--rouge);padding:4px 18px;letter-spacing:.04em;mix-blend-mode:screen;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s;pointer-events:none}
+.cell.free .stamp{opacity:.95;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}
+
+.wallrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+.tally{height:58px;width:170px;filter:url(#rough);overflow:visible}
+.tally path{stroke:var(--chalk);stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset .6s ease-out}
+.tally path.on{stroke-dashoffset:0}
+.days{font-size:15px;color:var(--dim);text-align:right}
+.days b{display:block;font:34px/1 Anton,sans-serif;color:var(--chalk)}
+
+/* plan */
+.plan h2{font:clamp(32px,4vw,46px)/1.05 Anton,sans-serif;margin:0 0 6px;text-transform:uppercase}
+.plan>p{color:var(--dim);margin:0 0 22px;max-width:52ch}
+.deckhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;color:var(--dim);font-size:14px}
+.deckhead b{color:var(--chalk);font:22px/1 Anton,sans-serif}
+.steps{list-style:none;margin:0;padding:0;display:grid;padding-top:var(--pile,0px);transition:padding .5s}
+.steps>*{grid-area:1/1;align-self:end}
+.step{position:relative;background:var(--wall);border:1px solid var(--line);border-radius:4px;padding:18px 18px 18px 74px;transform-origin:50% 0;box-shadow:0 -6px 18px -8px #000}
+.step.locked{display:none}
+.step.active{border-color:var(--chalk);z-index:20;box-shadow:0 -10px 30px -10px #000,0 24px 50px -20px #000;animation:slam .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes slam{from{transform:translateY(90px) rotate(3deg);opacity:0}}
+.step.done{border-color:#2d4a22;align-self:start;transform:translateY(var(--y)) scale(var(--s));filter:brightness(var(--b));pointer-events:none}
+.step.done.last{animation:sink .6s ease both}
+@keyframes sink{from{transform:none;filter:none}}
+.step.done.buried{opacity:0}
+.step.done p,.step.done h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{position:absolute;left:16px;top:14px;font:38px/1 "Permanent Marker",cursive;color:var(--rouge);filter:url(#rough)}
+.step.done .num{color:var(--green)}
+.step.done .num::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:4px;background:var(--chalk);transform:rotate(-20deg);border-radius:4px}
+.step h3{margin:0 0 4px;font-size:19px;font-weight:800}
+.step p{margin:0 0 12px;color:var(--dim);font-size:15px}
+.step .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:4px;border:0;cursor:pointer;font-weight:800;text-decoration:none;background:var(--chalk);color:var(--bg);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--rouge);color:#fff}
+.btn.ghost{background:none;color:var(--chalk);border:1.5px dashed var(--dim)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn svg{width:18px;height:18px;flex:none}
+.field{flex:1 1 220px;display:flex;align-items:center;background:#0a0a0b;border:1.5px solid var(--line);border-radius:4px;min-height:46px;padding:0 12px}
+.field:focus-within{border-color:var(--blue)}
+.field span{color:var(--dim);margin-right:2px}
+.field input{flex:1;background:none;border:0;color:var(--chalk);font-size:16px;outline:none;padding:10px 0}
+.err{color:var(--rouge);font-size:14px;margin:8px 0 0;min-height:1em}
+.tick{display:none;color:var(--green);font-weight:800;font-size:14px}
+.step.done .tick{display:inline}
+.step.done .row,.step.done p,.step.done .err{display:none}
+.step.done{padding-top:12px;padding-bottom:12px}.step.done .num{top:8px;font-size:28px}.step.done h3{display:inline;margin-right:10px;font-size:16px}
+.hint{font-size:13px;color:var(--dim);margin-top:8px}
+
+/* result card */
+.pass{display:none;z-index:30;background:#ece8df;color:#111;border-radius:4px;overflow:hidden;transform:rotate(-1deg);box-shadow:0 30px 60px -20px #000}
+.pass.show{display:grid;grid-template-columns:150px minmax(0,1fr);animation:drop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes drop{from{transform:translateY(-40px) rotate(-8deg);opacity:0}}
+.pass img{width:100%;height:100%;object-fit:cover;background:#222}
+.pass .info{padding:16px 18px;background:repeating-linear-gradient(#ece8df 0 27px,#d9d3c6 27px 28px)}
+.pass .no{font:30px/1 Anton,sans-serif;color:var(--rouge)}
+.pass dl{margin:8px 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px}
+.pass dt{color:#666}.pass dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.pass .btn{background:#111;color:#ece8df;min-height:42px}
+
+/* curve band */
+.curve{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);background:#050505;position:relative;overflow:hidden}
+.curve img{display:block;width:100%;max-width:1320px;margin:auto}
+.ticker{display:flex;gap:40px;white-space:nowrap;padding:14px 0;font:22px/1 "Permanent Marker",cursive;color:var(--rouge);animation:roll 28s linear infinite;width:max-content}
+.ticker span:nth-child(3n){color:var(--blue)}.ticker span:nth-child(3n+2){color:var(--chalk)}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--dim);font-size:14px}
+footer a{color:var(--chalk)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--chalk);color:var(--bg);padding:12px 18px;border-radius:4px;font-weight:800;z-index:60;transition:transform .35s;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.cellwrap{position:static}.cell{max-width:560px}}
+@media(max-width:600px){.step{padding:16px 14px 16px 58px}.num{font-size:30px;left:12px}.pass.show{grid-template-columns:minmax(0,1fr)}.pass img{height:220px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.2"/></filter></svg>
+
+<header class="top">
+  <a class="brand" href="#top"><img src="img/street.jpg" alt="Rouge"><b>0x<span>ROUGE</span></b></a>
+  <nav>
+    <a class="pill x" id="xLink" href="https://x.com/0xrougenft" target="_blank" rel="noopener">@0xrougenft</a>
+  </nav>
+</header>
+
+<main class="stage" id="top">
+  <section class="cellwrap" aria-label="Cell">
+    <h1 class="headline"><span>Break</span> <em>out.</em><small>Six moves. One wallet. The list is the key.</small></h1>
+    <div class="cell" id="cell">
+      <img src="img/jail.jpg" alt="Rouge frog behind bars">
+      <div class="shade"></div>
+      <div class="bars" id="bars"></div>
+      <div class="cross a"></div><div class="cross b"></div>
+      <div class="stamp">ESCAPED</div>
+    </div>
+    <div class="wallrow">
+      <svg class="tally" viewBox="0 0 170 58" id="tally" aria-hidden="true"></svg>
+      <div class="days"><b id="count">0/7</b><span>marks on the wall</span></div>
+    </div>
+  </section>
+
+  <section class="plan" aria-label="Escape plan">
+    <h2>The escape plan</h2>
+    <p>Every finished move lifts a bar. Do them in order — the guards are watching.</p>
+    <div class="deckhead"><span>Move <b id="moveNo">1</b> / 7</span><span id="deckTip">Each task lands on top of the last.</span></div>
+    <div class="steps" id="steps"></div>
+    <div class="pass" id="pass" aria-live="polite">
+      <img src="img/street.jpg" alt="">
+      <div class="info">
+        <div class="no" id="passNo">#R-0000</div>
+        <dl><dt>X</dt><dd id="passUser"></dd><dt>Wallet</dt><dd id="passWallet"></dd><dt>Status</dt><dd>On the run — WL submitted</dd></dl>
+        <a class="btn" id="shareBtn" target="_blank" rel="noopener">Brag on X</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="curve" aria-label="Rouge">
+  <div class="ticker" aria-hidden="true" id="ticker"></div>
+  <img src="img/chalk.jpg" alt="Rouge rarity curve sketch" loading="lazy">
+</section>
+
+<footer>
+  <span>© 0xROUGE</span>
+  <span>We never ask for seed phrases or signatures. Only a public address.</span>
+  <a href="https://x.com/0xrougenft" target="_blank" rel="noopener">x.com/0xrougenft</a>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== CONFIG — edit these ===== */
+const CONFIG = {
+  HANDLE: "0xrougenft",
+  TWEET_ID: "",      // the post to like / repost / reply to, e.g. "1862123456789012345". Empty = opens the profile.
+  ENDPOINT: "",      // Google Apps Script web-app URL that stores entries (see google-apps-script.gs)
+  WAIT: 5            // seconds before "I did it" unlocks
+};
+
+const TXT = {
+  s1t:"Sign the register",s1p:"Your X username, so we know whose cell this was.",
+  s2t:"Follow @0xrougenft",s2p:"Every crew needs a boss. Follow the Rouge account on X.",
+  s3t:"Like the post",s3p:"Give the Rouge post a like.",
+  s4t:"Repost it",s4p:"Spread the word through the yard.",
+  s5t:"Leave your mark",s5p:"Reply to the post in your own words. We open the box — you write it.",
+  s6t:"Turn on notifications",s6p:"Open the profile and hit the 🔔 so you catch the drop.",
+  s7t:"Drop your EVM address",s7p:"Where we send the key. Public address only (0x…).",
+  go:"Go",open:"Open on X",did:"I did it",wait:"Checking… ",sub:"Submit & escape",done:"Done",
+  errUser:"Letters, numbers and _ only (max 15).",errAddr:"That's not a valid EVM address (0x + 40 hex).",
+  saved:"You're out. Entry recorded.",brag:"Just broke out of the cell 🔓 I'm on the @0xrougenft list."
+};
+const t = k => TXT[k] || k;
+
+const tid = CONFIG.TWEET_ID.trim();
+const prof = "https://x.com/" + CONFIG.HANDLE;
+const links = {
+  like: tid ? "https://x.com/intent/like?tweet_id=" + tid : prof,
+  rt:   tid ? "https://x.com/intent/retweet?tweet_id=" + tid : prof,
+  reply:tid ? "https://x.com/intent/post?in_reply_to=" + tid : prof,
+  follow:"https://x.com/intent/follow?screen_name=" + CONFIG.HANDLE
+};
+const N = 7;
+const ico = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>';
+
+const STEPS = [
+  {k:"s1", type:"user"},
+  {k:"s2", type:"act", href:()=>links.follow},
+  {k:"s3", type:"act", href:()=>links.like},
+  {k:"s4", type:"act", href:()=>links.rt},
+  {k:"s5", type:"act", href:()=>links.reply},
+  {k:"s6", type:"act", href:()=>prof, label:"🔔 Open profile"},
+  {k:"s7", type:"wallet"}
+];
+
+const store = {
+  get(){try{return JSON.parse(localStorage.getItem("rouge-wl2")||"{}")}catch(e){return {}}},
+  set(v){try{localStorage.setItem("rouge-wl2",JSON.stringify(v))}catch(e){}}
+};
+let S = Object.assign({step:0,user:"",wallet:"",done:false}, store.get());
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* bars + tally */
+$("bars").innerHTML = Array.from({length:7},()=>'<div class="bar"></div>').join("");
+const tallyPaths = ["M12 6 L12 52","M30 6 L30 52","M48 6 L48 52","M66 6 L66 52","M4 44 L76 12","M110 6 L110 52","M128 6 L128 52"];
+$("tally").innerHTML = tallyPaths.map(d=>`<path d="${d}"/>`).join("");
+const passEl = $("pass");
+const ticks = ["0.1%","1%","14%","34%","14%","1%","0.1%","ROUGE","FREE THE FROG","WL OPEN"];
+$("ticker").innerHTML = [...ticks,...ticks,...ticks,...ticks].map(x=>`<span>${x}</span>`).join("");
+
+function render(){
+  const n = S.done ? N : S.step;
+  $("steps").innerHTML = STEPS.map((s,i)=>{
+    let st = i<n ? "done" : i===n ? "active" : "locked", style="";
+    if(st==="done"){
+      const k = n - i, m = Math.min(k,4);   /* k=1: card right under the top one */
+      if(i===n-1) st+=" last";
+      if(k>3) st+=" buried";
+      style = `style="--y:${-m*34}px;--s:${(1-m*.035).toFixed(3)};--b:${(1-m*.18).toFixed(2)};z-index:${10-k}"`;
+    }
+    let body = "";
+    if(s.type==="user") body = `<div class="row"><label class="field"><span>@</span><input id="uIn" autocomplete="off" spellcheck="false" maxlength="16" placeholder="username" value="${esc(S.user)}" aria-label="X username"></label><button class="btn red" data-go="user">${t("go")}</button></div><p class="err" id="uErr"></p>`;
+    if(s.type==="act") body = `<div class="row"><a class="btn" href="${s.href()}" target="_blank" rel="noopener" data-open="${i}">${s.label?esc(s.label):ico+t("open")}</a><button class="btn ghost" data-did="${i}" disabled>${t("did")}</button></div>`;
+    if(s.type==="wallet") body = `<div class="row"><label class="field"><input id="wIn" autocomplete="off" spellcheck="false" placeholder="0x…" value="${esc(S.wallet)}" aria-label="EVM address"></label><button class="btn red" data-go="wallet">${t("sub")}</button></div><p class="err" id="wErr"></p>`;
+    const doneTxt = s.type==="user"&&S.user ? "@"+esc(S.user) : s.type==="wallet"&&S.wallet ? esc(short(S.wallet)) : t("done");
+    return `<div class="step ${st}" ${style}><span class="num">${i+1}</span><h3>${t(s.k+"t")}</h3><p>${t(s.k+"p")}</p>${body}<span class="tick">✓ ${doneTxt}</span></div>`;
+  }).join("");
+  $("steps").appendChild(passEl);
+  $("steps").style.setProperty("--pile", Math.min(n,3)*34 + "px");
+  document.querySelectorAll(".bar").forEach((b,i)=>b.classList.toggle("gone", i < n));
+  document.querySelectorAll("#tally path").forEach((p,i)=>p.classList.toggle("on", i < n));
+  $("count").textContent = n + "/" + N;
+  $("moveNo").textContent = Math.min(n+1, N);
+  $("deckTip").textContent = S.done ? "All moves done. You're out." : "Each task lands on top of the last.";
+  $("cell").classList.toggle("free", S.done);
+  if(S.done) showPass();
+}
+
+const short = a => a.slice(0,6)+"…"+a.slice(-4);
+function inmate(a){let h=0;for(const c of a.toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return "#R-"+String(h%10000).padStart(4,"0")}
+function showPass(){
+  $("passNo").textContent = inmate(S.wallet);
+  $("passUser").textContent = "@"+S.user;
+  $("passWallet").textContent = S.wallet;
+  $("shareBtn").href = "https://x.com/intent/post?text=" + encodeURIComponent(t("brag")+" "+location.href.split("#")[0]);
+  $("pass").classList.add("show");
+}
+function toast(m){const el=$("toast");el.textContent=m;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),2600)}
+function next(){S.step++;store.set(S);render();const a=document.querySelector(".step.active");a&&a.scrollIntoView({behavior:"smooth",block:"nearest"})}
+
+async function submit(){
+  const entry = {x:S.user, wallet:S.wallet, ts:new Date().toISOString(), tweet:tid};
+  if(CONFIG.ENDPOINT){
+    try{ await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(entry)}); }
+    catch(e){ /* stored locally regardless */ }
+  }
+  S.done = true; S.step = N; store.set(S); render(); toast(t("saved"));
+  setTimeout(()=>$("pass").scrollIntoView({behavior:"smooth",block:"center"}),900);
+}
+
+document.addEventListener("click", e=>{
+  const go = e.target.closest("[data-go]"), op = e.target.closest("[data-open]"), did = e.target.closest("[data-did]");
+  if(go && go.dataset.go==="user"){
+    const v = $("uIn").value.trim().replace(/^@/,"").replace(/^https?:\/\/(x|twitter)\.com\//i,"");
+    if(!/^[A-Za-z0-9_]{1,15}$/.test(v)){$("uErr").textContent=t("errUser");return}
+    S.user=v; next();
+  }
+  if(go && go.dataset.go==="wallet"){
+    const v = $("wIn").value.trim();
+    if(!/^0x[a-fA-F0-9]{40}$/.test(v)){$("wErr").textContent=t("errAddr");return}
+    S.wallet=v; submit();
+  }
+  if(op){
+    const b = document.querySelector(`[data-did="${op.dataset.open}"]`);
+    if(!b || b.dataset.run) return;
+    b.dataset.run=1; let s=CONFIG.WAIT;
+    const tick=()=>{ if(s<=0){b.disabled=false;b.className="btn red";b.textContent=t("did");return} b.textContent=t("wait")+s+"s"; s--; setTimeout(tick,1000) };
+    tick();
+  }
+  if(did && !did.disabled) next();
+});
+document.addEventListener("keydown", e=>{
+  if(e.key!=="Enter")return;
+  if(e.target.id==="uIn") document.querySelector('[data-go="user"]').click();
+  if(e.target.id==="wIn") document.querySelector('[data-go="wallet"]').click();
+});
+
+render();
+}
+</script>
+</body>
+</html>
