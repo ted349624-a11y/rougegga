@@ -64,6 +64,7 @@ button,input{font:inherit}
 .sec{margin-bottom:38px}
 .tag{display:flex;align-items:center;gap:14px;margin:0 0 18px}
 .tag h2{margin:0;background:var(--ink);color:#fff;font:24px/1 "Patrick Hand SC",sans-serif;padding:6px 10px 4px;white-space:nowrap}
+.tag h2.ti{background:none;padding:0}.tag h2.ti img{display:block;width:auto;max-width:72vw}
 .tag::after{content:"";flex:1;height:2px;background:var(--ink);opacity:.75;border-radius:2px}
 
 /* deck */
@@ -111,16 +112,13 @@ button,input{font:inherit}
 .pass dt{color:var(--soft)}.pass dd{margin:0;overflow-wrap:anywhere}
 
 /* backers */
-.led{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.led div{display:flex;align-items:center;gap:12px;font:clamp(22px,2.4vw,30px)/1.05 "Patrick Hand SC",sans-serif}
-.led svg{width:52px;height:52px;flex:none}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px;text-align:center}
-.grid svg{width:46px;height:46px;display:block;margin:0 auto 4px}
-.grid b{display:block;font:20px/1.05 "Patrick Hand SC",sans-serif;font-weight:400}
-.grid i{display:block;font-style:normal;font-size:14px;color:var(--soft);text-transform:uppercase}
+.led{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
+.lt img{display:block;height:clamp(34px,3.4vw,44px);width:auto;max-width:100%}
+.lt:last-child img{height:clamp(50px,4.9vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 12px;align-items:end;justify-items:center}
+.ft img{display:block;height:clamp(54px,5.6vw,74px);width:auto;max-width:100%}
+.it img{display:block;height:clamp(34px,3.4vw,44px);width:auto;max-width:100%}
 .more{text-align:right;font:15px "Patrick Hand SC",sans-serif;margin-top:14px}
-.ico{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.ico text{fill:var(--ink);stroke:none;font:22px "Patrick Hand",sans-serif}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px max(4vw,16px) 30px;border-top:2px solid var(--line);font-size:17px;color:var(--soft)}
 
@@ -128,7 +126,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 .toast.show{transform:translate(-50%,0)}
 
 @media(max-width:940px){.slide{grid-template-columns:minmax(0,1fr)}.left{position:static}.numba{display:none}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.led{grid-template-columns:minmax(0,1fr)}.step{padding:16px 14px 16px 56px}.num{left:12px;font-size:36px}.pass.show{grid-template-columns:minmax(0,1fr)}.pass img{max-width:200px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.step{padding:16px 14px 16px 56px}.num{left:12px;font-size:36px}.pass.show{grid-template-columns:minmax(0,1fr)}.pass img{max-width:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -167,17 +165,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     </div>
 
     <div class="sec">
-      <div class="tag"><h2>LED BY</h2></div>
+      <div class="tag"><h2 class="ti"><img src="img/b/t-led.png" alt="Led by" style="height:30px"></h2></div>
       <div class="led" id="led"></div>
     </div>
     <div class="sec">
-      <div class="tag"><h2>PARTICIPATING FUNDS</h2></div>
+      <div class="tag"><h2 class="ti"><img src="img/b/t-funds.png" alt="Participating funds" style="height:34px"></h2></div>
       <div class="grid" id="funds"></div>
     </div>
     <div class="sec">
-      <div class="tag"><h2>PARTICIPATING INVESTORS</h2></div>
+      <div class="tag"><h2 class="ti"><img src="img/b/t-inv.png" alt="Participating investors" style="height:33px"></h2></div>
       <div class="grid" id="investors"></div>
-      <p class="more">AND MANY MORE</p>
+      <p class="more"><img src="img/b/t-more.png" alt="And many more" style="height:14px"></p>
     </div>
   </section>
 </main>
@@ -213,10 +211,10 @@ const TXT = {
 };
 const t = k => TXT[k] || k;
 
-/* parody backers (meme) */
-const LED = [["dash","FTX VENTURES"],["arrows","THREE ARROWS CAPITAL"]];
-const FUNDS = [["c","C","CELSIUS"],["slash","","TERRA"],["c","V","VOYAGER"],["sq","B","BLOCKFI"],["c","B","BITCONNECT"],["c","1","ONECOIN"],["tri","","ALAMEDA"],["gox","GOX","MT GOX"]];
-const INV = [["SBF","FTX"],["DO KWON","TERRA"],["MASHINSKY","CELSIUS"],["SU ZHU","3AC"],["KYLE DAVIES","3AC"],["CAROLINE","ALAMEDA"],["CRYPTOQUEEN","ONECOIN"]];
+/* parody backers (meme) — drawings cut from the original artwork */
+const LED = [["ftx","FTX Ventures"],["3ac","Three Arrows Capital"]];
+const FUNDS = [["celsius","Celsius"],["terra","Terra"],["voyager","Voyager"],["blockfi","BlockFi"],["bitconnect","BitConnect"],["onecoin","OneCoin"],["alameda","Alameda"],["mtgox","Mt Gox"]];
+const INV = [["sbf","SBF, FTX"],["dokwon","Do Kwon, Terra"],["mashinsky","Mashinsky, Celsius"],["suzhu","Su Zhu, 3AC"],["kyle","Kyle Davies, 3AC"],["caroline","Caroline, Alameda"],["cryptoqueen","CryptoQueen, OneCoin"]];
 
 const tid = CONFIG.TWEET_ID.trim();
 const prof = "https://x.com/" + CONFIG.HANDLE;
@@ -252,22 +250,10 @@ $("bars").innerHTML = Array.from({length:7},(_,i)=>`<path class="v" d="${wig(8+i
   + `<path class="h" d="M-4 16 C30 14.5 70 17.5 104 15.5" vector-effect="non-scaling-stroke"/><path class="h" d="M-4 82 C35 83.5 65 80.5 104 82.5" vector-effect="non-scaling-stroke"/>`;
 $("tally").innerHTML = ["M8 4 L8 30","M22 4 L22 30","M36 4 L36 30","M50 4 L50 30","M2 26 L56 6","M84 4 L84 30","M98 4 L98 30"].map(d=>`<path d="${d}"/>`).join("");
 
-/* doodle icons */
-const icon = (shape,ch) => {
-  const txt = ch ? `<text x="25" y="33" text-anchor="middle">${esc(ch)}</text>` : "";
-  if(shape==="tri") return `<svg class="ico" viewBox="0 0 50 50"><path d="M25 6 L45 43 L5 43 Z"/></svg>`;
-  if(shape==="sq") return `<svg class="ico" viewBox="0 0 50 50"><rect x="8" y="7" width="34" height="36" rx="2"/>${txt}</svg>`;
-  if(shape==="dash") return `<svg class="ico" viewBox="0 0 50 50"><path d="M18 14 H44 M6 25 H30 M10 36 h1"/><circle cx="10" cy="36" r="3" fill="currentColor"/></svg>`;
-  if(shape==="arrows") return `<svg class="ico" viewBox="0 0 50 50"><path d="M8 44 L40 8 M34 8 H40 V14 M8 22 L42 40 M36 41 L42 40 L40 34 M25 6 L22 44 M19 39 L22 44 L26 40"/></svg>`;
-  if(shape==="slash") return `<svg class="ico" viewBox="0 0 50 50"><circle cx="25" cy="27" r="15"/><path d="M8 18 L42 12"/></svg>`;
-  if(shape==="gox") return `<svg class="ico" viewBox="0 0 50 50"><rect x="4" y="13" width="42" height="24" rx="2"/><text x="25" y="31" text-anchor="middle" style="font-size:15px">GOX</text></svg>`;
-  if(shape==="card") return `<svg class="ico" viewBox="0 0 50 50"><rect x="4" y="12" width="42" height="27" rx="4"/><path d="M4 20 H46 M10 32 H22"/></svg>`;
-  if(shape==="bars") return `<svg class="ico" viewBox="0 0 50 50"><rect x="6" y="6" width="38" height="38" rx="3"/><path d="M15 6 V44 M25 6 V44 M35 6 V44"/></svg>`;
-  return `<svg class="ico" viewBox="0 0 50 50"><circle cx="25" cy="25" r="18"/>${txt}</svg>`;
-};
-$("led").innerHTML = LED.map(([s,n])=>`<div>${icon(s)}<span>${esc(n)}</span></div>`).join("");
-$("funds").innerHTML = FUNDS.map(([s,c,n])=>`<div>${icon(s,c)}<b>${esc(n)}</b></div>`).join("");
-$("investors").innerHTML = INV.map(([n,r])=>`<div><b>${esc(n)}</b><i>${esc(r)}</i></div>`).join("");
+const tile = ([f,alt],cls) => `<div class="${cls}"><img src="img/b/${f}.png" alt="${esc(alt)}" loading="lazy"></div>`;
+$("led").innerHTML = LED.map(x=>tile(x,"lt")).join("");
+$("funds").innerHTML = FUNDS.map(x=>tile(x,"ft")).join("");
+$("investors").innerHTML = INV.map(x=>tile(x,"it")).join("");
 
 const passEl = $("pass");
 const short = a => a.slice(0,6)+"…"+a.slice(-4);
