@@ -162,7 +162,11 @@ button,input{font:inherit}
 const CONFIG = {
   HANDLE: "0xrougenft",
   TWEET_ID: "",      // the post to like / repost / reply to, e.g. "1862123456789012345". Empty = opens the profile.
-  ENDPOINT: "",      // Google Apps Script web-app URL that stores entries (see google-apps-script.gs)
+  FORM: {           // Google Form that stores entries (responses → Sheets)
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSd3quHsWQBJNtOfa9zeME-jji40UbYWQloNp5RG72VpmuguEg/formResponse",
+    user:   "entry.1331677659",   // X username
+    wallet: "entry.1921257082"    // EVM wallet
+  },
   WAIT: 5            // seconds before "I did it" unlocks
 };
 
@@ -257,9 +261,12 @@ function toast(m){const el=$("toast");el.textContent=m;el.classList.add("show");
 function next(){S.step++;store.set(S);render();const a=document.querySelector(".step.active");a&&a.scrollIntoView({behavior:"smooth",block:"nearest"})}
 
 async function submit(){
-  const entry = {x:S.user, wallet:S.wallet, ts:new Date().toISOString(), tweet:tid};
-  if(CONFIG.ENDPOINT){
-    try{ await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(entry)}); }catch(e){}
+  const f = CONFIG.FORM;
+  if(f && f.action){
+    const body = new URLSearchParams();
+    body.append(f.user, S.user);
+    body.append(f.wallet, S.wallet);
+    try{ await fetch(f.action,{method:"POST",mode:"no-cors",body}); }catch(e){}
   }
   S.done = true; S.step = N; store.set(S); render(); toast(t("saved"));
   setTimeout(()=>passEl.scrollIntoView({behavior:"smooth",block:"center"}),900);
