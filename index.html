@@ -33,16 +33,9 @@ button,input{font:inherit}
 :focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .sk{border:2.5px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
 
-/* top */
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(4vw,16px)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:2.5px solid var(--ink)}
-.brand span{font:34px/1 "Caveat Brush",cursive;filter:url(#wob)}
-.xbtn{text-decoration:none;padding:6px 14px;font-size:18px;background:var(--paper)}
-.xbtn:hover{background:var(--ink);color:#fff}
 
 /* slide */
-.slide{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);padding:8px max(4vw,16px) 40px;max-width:1360px;margin:auto;align-items:start}
+.slide{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,4vw,48px) max(4vw,16px) 40px;max-width:1360px;margin:auto;align-items:start}
 .left{position:sticky;top:14px}
 .raise{font:clamp(96px,15vw,200px)/.82 "Caveat Brush",cursive;margin:0;letter-spacing:-.02em;filter:url(#wob)}
 .raise small{display:block;font-size:clamp(40px,5.4vw,70px);line-height:1;margin:6px 0 0 6px}
@@ -135,17 +128,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 .toast.show{transform:translate(-50%,0)}
 
 @media(max-width:940px){.slide{grid-template-columns:minmax(0,1fr)}.left{position:static}.numba{display:none}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.led{grid-template-columns:minmax(0,1fr)}.step{padding:16px 14px 16px 56px}.num{left:12px;font-size:36px}.pass.show{grid-template-columns:minmax(0,1fr)}.pass img{max-width:200px}.xbtn{font-size:16px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.led{grid-template-columns:minmax(0,1fr)}.step{padding:16px 14px 16px 56px}.num{left:12px;font-size:36px}.pass.show{grid-template-columns:minmax(0,1fr)}.pass img{max-width:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/></filter></svg>
 
-<header class="top">
-  <a class="brand" href="#top"><img src="img/street.jpg" alt=""><span>rouge</span></a>
-  <a class="xbtn sk" href="https://x.com/0xrougenft" target="_blank" rel="noopener">@0xrougenft on X</a>
-</header>
 
 <main class="slide" id="top">
   <section class="left" aria-label="Raise">
