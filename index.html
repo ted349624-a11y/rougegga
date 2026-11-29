@@ -177,13 +177,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     <div class="sec">
       <div class="tag"><h2>PARTICIPATING INVESTORS</h2></div>
       <div class="grid" id="investors"></div>
-      <p class="more">AND MANY MORE (NONE)</p>
+      <p class="more">AND MANY MORE</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>© rouge. not financial advice. barely art.</span>
+  <span>© rouge. parody. not financial advice. none of these people or funds are involved.</span>
   <span>we never ask for seed phrases or signatures. only a public address.</span>
   <a href="https://x.com/0xrougenft" target="_blank" rel="noopener">x.com/0xrougenft</a>
 </footer>
@@ -213,10 +213,10 @@ const TXT = {
 };
 const t = k => TXT[k] || k;
 
-/* satirical backers — all fictional */
-const LED = [["card","MOM'S CREDIT CARD"],["bars","CELLMATE CAPITAL"]];
-const FUNDS = [["c","R","RENT MONEY"],["c","$","STUDENT LOAN"],["tri","","LAST 0.02 ETH"],["sq","C","COMMISSARY"],["c","G","GAS FEES"],["c","H","HOPIUM"],["c","C","COPIUM"],["sq","~","VIBES"]];
-const INV = [["THE GUARD","ASLEEP"],["CELL 4B","ALL OF THEM"],["YOUR EX","STILL BITTER"],["THAT ANON","PFP ONLY"],["THE GROUP CHAT","MUTED"],["DEGEN UNCLE","LEVERAGED"],["CHAT","IT'S SO OVER"]];
+/* parody backers (meme) */
+const LED = [["dash","FTX VENTURES"],["arrows","THREE ARROWS CAPITAL"]];
+const FUNDS = [["c","C","CELSIUS"],["slash","","TERRA"],["c","V","VOYAGER"],["sq","B","BLOCKFI"],["c","B","BITCONNECT"],["c","1","ONECOIN"],["tri","","ALAMEDA"],["gox","GOX","MT GOX"]];
+const INV = [["SBF","FTX"],["DO KWON","TERRA"],["MASHINSKY","CELSIUS"],["SU ZHU","3AC"],["KYLE DAVIES","3AC"],["CAROLINE","ALAMEDA"],["CRYPTOQUEEN","ONECOIN"]];
 
 const tid = CONFIG.TWEET_ID.trim();
 const prof = "https://x.com/" + CONFIG.HANDLE;
@@ -257,6 +257,10 @@ const icon = (shape,ch) => {
   const txt = ch ? `<text x="25" y="33" text-anchor="middle">${esc(ch)}</text>` : "";
   if(shape==="tri") return `<svg class="ico" viewBox="0 0 50 50"><path d="M25 6 L45 43 L5 43 Z"/></svg>`;
   if(shape==="sq") return `<svg class="ico" viewBox="0 0 50 50"><rect x="8" y="7" width="34" height="36" rx="2"/>${txt}</svg>`;
+  if(shape==="dash") return `<svg class="ico" viewBox="0 0 50 50"><path d="M18 14 H44 M6 25 H30 M10 36 h1"/><circle cx="10" cy="36" r="3" fill="currentColor"/></svg>`;
+  if(shape==="arrows") return `<svg class="ico" viewBox="0 0 50 50"><path d="M8 44 L40 8 M34 8 H40 V14 M8 22 L42 40 M36 41 L42 40 L40 34 M25 6 L22 44 M19 39 L22 44 L26 40"/></svg>`;
+  if(shape==="slash") return `<svg class="ico" viewBox="0 0 50 50"><circle cx="25" cy="27" r="15"/><path d="M8 18 L42 12"/></svg>`;
+  if(shape==="gox") return `<svg class="ico" viewBox="0 0 50 50"><rect x="4" y="13" width="42" height="24" rx="2"/><text x="25" y="31" text-anchor="middle" style="font-size:15px">GOX</text></svg>`;
   if(shape==="card") return `<svg class="ico" viewBox="0 0 50 50"><rect x="4" y="12" width="42" height="27" rx="4"/><path d="M4 20 H46 M10 32 H22"/></svg>`;
   if(shape==="bars") return `<svg class="ico" viewBox="0 0 50 50"><rect x="6" y="6" width="38" height="38" rx="3"/><path d="M15 6 V44 M25 6 V44 M35 6 V44"/></svg>`;
   return `<svg class="ico" viewBox="0 0 50 50"><circle cx="25" cy="25" r="18"/>${txt}</svg>`;
