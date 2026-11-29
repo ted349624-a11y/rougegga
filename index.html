@@ -21,9 +21,9 @@
 <style>
 /* VOICE: deadpan crypto-satire, drawn in MS Paint with a mouse at 3am
    IDEA: a fake "funding round" announcement slide — except the raise is $0.00 and the round is a jailbreak
-   PICTURE: the frog's cell photo taped to the slide, hand-drawn marker bars that get erased one per task
+   PICTURE: the giant scrawled $0.01 raise itself; the task deck is the working picture
    COLOUR and TYPE: pale blue-grey → white gradient, black marker ink, one red for the ESCAPED stamp; Caveat Brush scrawl + Patrick Hand labels
-   LAYOUT: left = giant scrawled raise + taped cell; right = black-tag sections with hairlines: THE MOVES (card deck), LED BY, FUNDS, INVESTORS */
+   LAYOUT: left = giant scrawled raise; right = black-tag sections with hairlines: THE MOVES (card deck), LED BY, FUNDS, INVESTORS */
 :root{color-scheme:light;--ink:#111;--soft:#5d6168;--paper:#fff;--bg1:#e6eaf1;--bg2:#fbfcfe;--red:#e3262b;--line:#1112}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -35,30 +35,13 @@ button,input{font:inherit}
 
 
 /* slide */
-.slide{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,4vw,48px) max(4vw,16px) 40px;max-width:1360px;margin:auto;align-items:start}
+.slide{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,4vw,48px) max(4vw,16px) 56px;max-width:1360px;margin:auto;align-items:start}
 .left{position:sticky;top:14px}
 .raise{font:clamp(96px,15vw,200px)/.82 "Caveat Brush",cursive;margin:0;letter-spacing:-.02em;filter:url(#wob)}
 .raise small{display:block;font-size:clamp(40px,5.4vw,70px);line-height:1;margin:6px 0 0 6px}
 .sub{font-size:20px;color:var(--soft);margin:10px 0 18px 6px;max-width:34ch}
 
-.photo{position:relative;background:var(--paper);padding:12px 12px 46px;transform:rotate(-2.2deg);box-shadow:0 14px 30px -14px #0005;max-width:460px;margin:0}
-.photo::before,.photo::after{content:"";position:absolute;width:90px;height:26px;background:#f4f1dccc;top:-12px;box-shadow:0 1px 2px #0002;z-index:2}
-.photo::before{left:-18px;transform:rotate(-28deg)}.photo::after{right:-18px;transform:rotate(24deg)}
-.cell{position:relative;aspect-ratio:1/1;overflow:hidden;background:#222}
-.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter 1.2s}
-.cell svg{position:absolute;inset:0;width:100%;height:100%}
-.cell path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:9;stroke-dasharray:1200;stroke-dashoffset:0;transition:stroke-dashoffset 1s ease-in}
-.cell path.h{stroke-width:11}
-.cell path.gone{stroke-dashoffset:1200}
-.cell.free img{filter:none}
-.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);opacity:0;font:clamp(54px,8vw,92px)/1 "Caveat Brush",cursive;color:var(--red);padding:0 14px;border:5px solid var(--red);border-radius:30px 8px 26px 8px/8px 26px 8px 30px;background:#fffc;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s;pointer-events:none}
-.cell.free .stamp{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
-.caption{position:absolute;left:14px;right:14px;bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:22px}
-.caption b{font:30px/1 "Caveat Brush",cursive}
-.tally{width:150px;height:34px}
-.tally path{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;fill:none;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s}
-.tally path.on{stroke-dashoffset:0}
-.numba{font:clamp(44px,5.6vw,72px)/1 "Caveat Brush",cursive;margin:34px 0 0;filter:url(#wob)}
+.numba{font:clamp(44px,5.6vw,72px)/1 "Caveat Brush",cursive;margin:40px 0 0;filter:url(#wob)}
 
 /* sections */
 .sec{margin-bottom:38px}
@@ -120,12 +103,11 @@ button,input{font:inherit}
 .it img{display:block;height:clamp(34px,3.4vw,44px);width:auto;max-width:100%}
 .more{text-align:right;font:15px "Patrick Hand SC",sans-serif;margin-top:14px}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px max(4vw,16px) 30px;border-top:2px solid var(--line);font-size:17px;color:var(--soft)}
 
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:10px 20px;font-size:20px;z-index:60;transition:transform .35s;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;max-width:calc(100vw - 32px)}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,200%);visibility:hidden;background:var(--ink);color:#fff;padding:10px 20px;font-size:20px;z-index:60;transition:transform .35s;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
 
-@media(max-width:940px){.slide{grid-template-columns:minmax(0,1fr)}.left{position:static}.numba{display:none}}
+@media(max-width:940px){.slide{grid-template-columns:minmax(0,1fr)}.left{position:static}.numba{margin-top:14px}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.step{padding:16px 14px 16px 56px}.num{left:12px;font-size:36px}.pass.show{grid-template-columns:minmax(0,1fr)}.pass img{max-width:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -136,16 +118,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <main class="slide" id="top">
   <section class="left" aria-label="Raise">
-    <h1 class="raise">$0.00<small>breakout raise</small></h1>
-    <p class="sub">The only round where the price is zero and the exit is real. Do the moves, get on the list.</p>
-    <figure class="photo">
-      <div class="cell" id="cell">
-        <img src="img/jail.jpg" alt="Rouge frog behind bars">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="bars" aria-hidden="true"></svg>
-        <div class="stamp">ESCAPED</div>
-      </div>
-      <figcaption class="caption"><svg class="tally" viewBox="0 0 150 34" id="tally"></svg><span><b id="count">0/7</b> moves</span></figcaption>
-    </figure>
+    <h1 class="raise">$0.01<small>raised so far</small></h1>
+    <p class="sub">breakout raise. one whole cent and counting. do the moves, get on the list.</p>
     <p class="numba">numba go up</p>
   </section>
 
@@ -180,11 +154,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   </section>
 </main>
 
-<footer>
-  <span>© rouge. parody. not financial advice. none of these people or funds are involved.</span>
-  <span>we never ask for seed phrases or signatures. only a public address.</span>
-  <a href="https://x.com/0xrougenft" target="_blank" rel="noopener">x.com/0xrougenft</a>
-</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -244,11 +213,6 @@ const store = {
 };
 let S = Object.assign({step:0,user:"",wallet:"",done:false}, store.get());
 
-/* hand-drawn bars: 7 wobbly verticals + 2 horizontals */
-const wig = (x,s) => `M${x} -4 C${(x+1.6*Math.sin(s)).toFixed(2)} 30 ${(x-1.8*Math.cos(s)).toFixed(2)} 60 ${(x+.8*Math.sin(s*2)).toFixed(2)} 104`;
-$("bars").innerHTML = Array.from({length:7},(_,i)=>`<path class="v" d="${wig(8+i*14,i+1)}" vector-effect="non-scaling-stroke"/>`).join("")
-  + `<path class="h" d="M-4 16 C30 14.5 70 17.5 104 15.5" vector-effect="non-scaling-stroke"/><path class="h" d="M-4 82 C35 83.5 65 80.5 104 82.5" vector-effect="non-scaling-stroke"/>`;
-$("tally").innerHTML = ["M8 4 L8 30","M22 4 L22 30","M36 4 L36 30","M50 4 L50 30","M2 26 L56 6","M84 4 L84 30","M98 4 L98 30"].map(d=>`<path d="${d}"/>`).join("");
 
 const tile = ([f,alt],cls) => `<div class="${cls}"><img src="img/b/${f}.png" alt="${esc(alt)}" loading="lazy"></div>`;
 $("led").innerHTML = LED.map(x=>tile(x,"lt")).join("");
@@ -277,13 +241,8 @@ function render(){
   }).join("");
   $("steps").appendChild(passEl);
   $("steps").style.setProperty("--pile", Math.min(n,3)*36 + "px");
-  document.querySelectorAll("#bars .v").forEach((p,i)=>p.classList.toggle("gone", i < n));
-  document.querySelectorAll("#bars .h").forEach(p=>p.classList.toggle("gone", S.done));
-  document.querySelectorAll("#tally path").forEach((p,i)=>p.classList.toggle("on", i < n));
-  $("count").textContent = n + "/" + N;
   $("moveNo").textContent = Math.min(n+1, N);
   $("deckTip").textContent = S.done ? "all moves done. you're out." : "each one lands on top of the last";
-  $("cell").classList.toggle("free", S.done);
   if(S.done) showPass();
 }
 function inmate(a){let h=0;for(const c of a.toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return "#R-"+String(h%10000).padStart(4,"0")}
